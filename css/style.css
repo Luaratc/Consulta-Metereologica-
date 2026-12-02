@@ -1,0 +1,126 @@
+* {box-sizing: border-box;}
+body {font-family: 'Times New Roman', Times, serif;
+    background-color: #eef3f8;
+    color: #263445;
+    margin: 0;
+    padding: 0;}
+
+header {
+    background-color: #54247c;
+    color: white;
+    text-align: center;
+    padding: 25px;}
+header h1 {
+    margin-bottom: 8px;
+}
+
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    color: #54247c;
+    margin-top: 0;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+label {
+    width: 100%;
+}
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    flex: 1;
+    min-width: 180px;
+    font-size: 15px;
+}
+
+button {
+    background-color: #7233a5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    margin: 4px;
+}
+
+button:hover {
+    background-color: #4c1579;
+}
+
+button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+
+
+#mensagem {
+    color: #54247c
+    ;font-weight: bold;
+    margin-top: 15px;
+}
+
+#lista-cidades,#lista-favoritos {
+    padding-left: 20px;
+}
+
+#lista-cidades li,#lista-favoritos li {
+    margin-bottom: 10px;
+}
+
+#clima-atual {
+    line-height: 1.8;
+}
+
+#clima-atual h3 {
+    color: #54247c;
+}
+
+#previsao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.cartao-previsao {
+    background-color: #eaf2f9;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.cartao-previsao h3 {
+    color: #54247c;
+}
+.cartao-previsao p {
+    font-size: 14px;
+}
+
+footer {
+    background-color: #54247c;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+footer a {
+    color: white;
+}

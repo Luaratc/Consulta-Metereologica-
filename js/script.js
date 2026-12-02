@@ -50,15 +50,16 @@ formulario.addEventListener('submit', function (evento) {
         mensagem.textContent = 'digite o nome de uma cidade';
         return;
     }
+    cidadeSelecionada = null;
+    listaCidades.textContent = '';
+    climaAtual.textContent = 'Selecione uma cidade para consultar o clima';
+    previsao.textContent = 'A previsão aparecerá após pesquisar uma cidade';
+    botaoFavorito.hidden = true;
+
+    pesquisarCidades(termo);
 })
 
-cidadeSelecionada = null;
-listaCidades.textContent = '';
-climaAtual = textContent = 'Selecione uma cidade para consultar o clima';
-previsao.textContent = 'A previsão aparecerá após pesquisar uma cidade';
-botaoFavorito.hidden = true;
 
-pesquisarCidades(termo);
 
 async function pesquisarCidades(termo) {
 
@@ -114,22 +115,22 @@ function mostrarCidades(locais) {
 
     listaCidades.textContent = '';
 
-    for (let i =0;i<locais.length;i++){
+    for (let i = 0; i < locais.length; i++) {
         const local = locais[i];
 
         const item = document.createElement('li');
         const botao = document.createElement('button');
 
-        let nomeCompleto= local.name;
+        let nomeCompleto = local.name;
 
-        if(local.admin1){
-            nomeCompleto+=',' + local.admin1;
+        if (local.admin1) {
+            nomeCompleto += ',' + local.admin1;
         }
-        if(local.country){
-            nomeCompleto+=',' + local.coutry;
+        if (local.country) {
+            nomeCompleto += ',' + local.country;
         }
-        botao.textContent=nomeCompleto;
-        botao.addEventListener('click', function(){
+        botao.textContent = nomeCompleto;
+        botao.addEventListener('click', function () {
             consultarClima(local);
 
         });
@@ -207,11 +208,11 @@ function mostrarClima(local, dados) {
     const descricao = descricoesClima[atual.weather_code] || 'Descrição não disponível';
 
     let nomeLocal = local.name;
-    if(local.admin1){
-        nomeLocal+=',' + local.admin1;
+    if (local.admin1) {
+        nomeLocal += ',' + local.admin1;
     }
-    if(local.country){
-        nomeLocal+=',',+ local.country;
+    if (local.country) {
+        nomeLocal += ',' + local.country;
     }
 
     climaAtual.textContent = '';
@@ -315,15 +316,15 @@ function carregarFavoritos() {
 
     try {
         const dadosSalvos = localStorage.getItem('favoritos');
-        if(dadosSalvos){
+        if (dadosSalvos) {
             return JSON.parse(dadosSalvos);
 
-        }else{
-            return[];
+        } else {
+            return [];
         }
-    }catch(erro){
+    } catch (erro) {
         console.error('erro ao carregar favoritos', erro);
-        return[];
+        return [];
     }
 
 }
@@ -348,9 +349,9 @@ botaoFavorito.addEventListener('click', function () {
 
     let jaExiste = false;
 
-    for (let i = 0;i< favoritos.length; i++){
-        if(favoritos[i].id === cidadeSelecionada.id){
-            jaExiste=true;
+    for (let i = 0; i < favoritos.length; i++) {
+        if (favoritos[i].id === cidadeSelecionada.id) {
+            jaExiste = true;
         }
     }
     if (jaExiste) {
@@ -381,7 +382,6 @@ botaoFavorito.addEventListener('click', function () {
 
 
 //ATUALIZAR LISTA DE FAVORITOS
-------------------------------------------------
 function mostrarFavoritos() {
 
     listaFavoritos.textContent = '';
@@ -389,24 +389,29 @@ function mostrarFavoritos() {
     if (favoritos.length === 0) {
 
         const item = document.createElement('li');
+
         item.textContent = 'Nenhuma cidade favorita cadastrada.';
 
         listaFavoritos.appendChild(item);
 
         return;
-
     }
 
-    favoritos.forEach(function (favorito, indice) {
+    for (let i = 0; i < favoritos.length; i++) {
+
+        const favorito = favoritos[i];
 
         const item = document.createElement('li');
 
         const nome = document.createElement('span');
 
-        nome.textContent = [
-            favorito.name,
-            favorito.country
-        ].filter(Boolean).join(', ');
+        let nomeCompleto = favorito.name;
+
+        if (favorito.country) {
+            nomeCompleto += ', ' + favorito.country;
+        }
+
+        nome.textContent = nomeCompleto;
 
         const botaoConsultar = document.createElement('button');
 
@@ -421,21 +426,13 @@ function mostrarFavoritos() {
         botaoRemover.textContent = 'Remover';
 
         botaoRemover.addEventListener('click', function () {
-
-            removerFavorito(indice);
-
+            removerFavorito(i);
         });
 
-        item.append(
-            nome,
-            botaoConsultar,
-            botaoRemover
-        );
+        item.append(nome, botaoConsultar, botaoRemover);
 
         listaFavoritos.appendChild(item);
-
-    });
-
+    }
 }
 
 
@@ -461,17 +458,27 @@ function atualizarBotaoFavorito() {
         return;
     }
 
-    const jaExiste = favoritos.some(function (favorito) {
+    let jaExiste = false;
 
-        return favorito.id === cidadeSelecionada.id;
+    for (let i = 0; i < favoritos.length; i++) {
 
-    });
+        if (favoritos[i].id === cidadeSelecionada.id) {
+            jaExiste = true;
+        }
 
-    botaoFavorito.textContent = jaExiste
-        ? 'Cidade já está nos favoritos'
-        : 'Adicionar aos favoritos';
+    }
 
-    botaoFavorito.disabled = jaExiste;
+    if (jaExiste) {
+
+        botaoFavorito.textContent = 'Cidade já está nos favoritos';
+        botaoFavorito.disabled = true;
+
+    } else {
+
+        botaoFavorito.textContent = 'Adicionar aos favoritos';
+        botaoFavorito.disabled = false;
+
+    }
 
 }
 
